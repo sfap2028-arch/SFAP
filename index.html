@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saint Francis of Assisi Parish | Barangay Mabuhay, General Santos City</title>
+    <!-- Elegant Classic Typography: Cormorant Garamond (Headings) & Lora (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS RESET & VARIABLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-bg-primary: #FDFBF7;   /* Warm Ivory */
+            --color-bg-secondary: #F4EFE6; /* Warm Alabaster/Beige */
+            --color-primary: #5C1D1D;      /* San Damiano Crimson */
+            --color-secondary: #4A5D4E;    /* Olive Grove */
+            --color-text: #2C2520;         /* Charcoal Espresso */
+            --color-accent: #C5A059;       /* Muted Gold */
+            --font-heading: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Lora', Times, serif;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg-primary);
+            color: var(--color-text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            color: var(--color-text);
+            letter-spacing: 0.02em;
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        /* UTILITIES */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 0;
+        }
+
+        .text-center { text-align: center; }
+        
+        .section-title {
+            font-size: 2.5rem;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: "🕊️";
+            display: block;
+            font-size: 1.2rem;
+            color: var(--color-accent);
+            margin: 0.5rem auto 0 auto;
+            text-align: center;
+        }
+
+        /* BUTTONS */
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 2rem;
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            letter-spacing: 0.05em;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: var(--transition);
+            margin: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: var(--color-secondary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: #3b4b3e;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border-color: var(--color-accent);
+            color: var(--color-text);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-bg-secondary);
+        }
+
+        /* TOP BAR & NAVIGATION */
+        .top-bar {
+            background-color: var(--color-bg-secondary);
+            font-size: 0.85rem;
+            text-align: center;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            font-style: italic;
+        }
+
+        header {
+            background-color: var(--color-bg-primary);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-text h1 {
+            font-size: 1.6rem;
+            line-height: 1.1;
+            color: var(--color-primary);
+        }
+
+        .logo-text span {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            display: block;
+            color: var(--color-text);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--color-text);
+            padding: 0.5rem 0;
+        }
+
+        nav ul li a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Dropdown menus */
+        nav ul li ul {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-bg-secondary);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.05);
+            min-width: 220px;
+            padding: 0.5rem 0;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        nav ul li ul li a {
+            font-size: 1rem;
+            padding: 0.5rem 1.5rem;
+            display: block;
+        }
+
+        nav ul li ul li a:hover {
+            background-color: var(--color-bg-secondary);
+        }
+
+        nav ul li:hover > ul {
+            display: flex;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 8rem 0;
+            background: linear-gradient(rgba(253, 251, 247, 0.88), rgba(253, 251, 247, 0.95)), 
+                        url('https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&fit=crop&q=80&w=1200') no-repeat center center;
+            background-size: cover;
+            text-align: center;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+        }
+
+        .hero h2 {
+            font-size: 3.5rem;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .hero h3 {
+            font-size: 1.6rem;
+            font-family: var(--font-body);
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .hero h4 {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--color-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .hero p {
+            font-style: italic;
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            color: var(--color-text);
+        }
+
+        /* WELCOME & MISSIONS */
+        .welcome-section {
+            background-color: var(--color-bg-primary);
+        }
+
+        .welcome-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .welcome-text blockquote {
+            font-style: italic;
+            border-left: 2px solid var(--color-accent);
+            padding-left: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pillar-card {
+            background-color: var(--color-bg-secondary);
+            padding: 2.5rem;
+            border-top: 3px solid var(--color-secondary);
+            transition: var(--transition);
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* LITURGICAL SCHEDULE PREVIEW */
+        .schedule-section {
+            background-color: var(--color-bg-secondary);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--color-bg-primary);
+            font-family: var(--font-body);
+        }
+
+        th, td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+        }
+
+        th {
+            background-color: var(--color-secondary);
+            color: white;
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 400;
+        }
+
+        /* ANNOUNCEMENTS & QUICK ACTIONS */
+        .announcements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .news-card {
+            background: var(--color-bg-primary);
+            border: 1px solid rgba(197, 160, 89, 0.15);
+            padding: 2rem;
+        }
+
+        .news-card .date {
+            font-size: 0.85rem;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .news-card h3 {
+            margin: 0.5rem 0 1rem 0;
+            color: var(--color-primary);
+        }
+
+        .cta-hub {
+            background-color: var(--color-primary);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-hub h2 { color: white; }
+
+        .cta-buttons {
+            margin-top: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .cta-buttons .btn {
+            border-color: rgba(255,255,255,0.3);
+            color: white;
+        }
+        .cta-buttons .btn:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--color-text);
+            color: var(--color-bg-primary);
+            padding: 4rem 0 2rem 0;
+            font-size: 0.95rem;
+        }
+
+        footer h3 {
+            color: var(--color-accent);
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        footer ul li a {
+            color: rgba(253, 251, 247, 0.7);
+        }
+
+        footer ul li a:hover {
+            color: var(--color-accent);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(253, 251, 247, 0.1);
+            font-size: 0.85rem;
+            color: rgba(253, 251, 247, 0.5);
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 992px) {
+            .welcome-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .hero h2 { font-size: 2.5rem; }
+            .hero h3 { font-size: 1.3rem; }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--color-bg-primary);
+                padding: 1rem;
+                border-bottom: 1px solid var(--color-bg-secondary);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            nav ul li ul {
+                position: relative;
+                box-shadow: none;
+                padding-left: 1rem;
+                background-color: transparent;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        "Pax et Bonum" — Peace and Goodness! Welcome to our digital parish home.
+    </div>
+
+    <!-- MAIN HEADER & NAVIGATION -->
+    <header>
+        <div class="nav-container">
+            <div class="logo-area">
+                <div class="logo-text">
+                    <h1>Saint Francis of Assisi Parish</h1>
+                    <span>Barangay Mabuhay, General Santos City</span>
+                </div>
+            </div>
+            <div class="menu-toggle" id="mobile-menu-btn">☰</div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#">Home</a></li>
+                    <li>
+                        <a href="#">Liturgical Schedule ▾</a>
+                        <ul>
+                            <li><a href="#">Holy Mass Schedule</a></li>
+                            <li><a href="#">Confession Schedule</a></li>
+                            <li><a href="#">Holy Hour & Devotions</a></li>
+                            <li><a href="#">Sacramental Celebrations</a></li>
+                            <li><a href="#">Parish Calendar</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">Parish Ministries ▾</a>
+                        <ul>
+                            <li><a href="#">Liturgical Ministries</a></li>
+                            <li><a href="#">Catechetical Ministry</a></li>
+                            <li><a href="#">Youth Ministry</a></li>
+                            <li><a href="#">Family and Life Ministry</a></li>
+                            <li><a href="#">Social Action & Charity</a></li>
+                            <li><a href="#">GKK / BEC Communities</a></li>
+                            <li><a href="#">Volunteer Opportunities</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">Announcements ▾</a>
+                        <ul>
+                            <li><a href="#">Latest News</a></li>
+                            <li><a href="#">Upcoming Activities</a></li>
+                            <li><a href="#">Pastoral Advisories</a></li>
+                            <li><a href="#">Parish Construction Updates</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">Support ▾</a>
+                        <ul>
+                            <li><a href="#">Ways to Give</a></li>
+                            <li><a href="#">Church Construction Project</a></li>
+                            <li><a href="#">Outreach Programs</a></li>
+                            <li><a href="#">Transparency Reports</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">Resources ▾</a>
+                        <ul>
+                            <li><a href="#">Sacramental Forms</a></li>
+                            <li><a href="#">Certificate Requests</a></li>
+                            <li><a href="#">Parish Guidelines</a></li>
+                            <li><a href="#">Formation Materials</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">About ▾</a>
+                        <ul>
+                            <li><a href="#">Parish History</a></li>
+                            <li><a href="#">Our Patron Saint</a></li>
+                            <li><a href="#">Parish Priest & Council</a></li>
+                            <li><a href="#">Diocese of Marbel</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h2>Saint Francis of Assisi Parish</h2>
+            <h3>Barangay Mabuhay, General Santos City</h3>
+            <h4>Diocese of Marbel</h4>
+            <p>“Walking together in faith, simplicity, service, and peace.”</p>
+            <a href="#" class="btn btn-primary">View Mass Schedule</a>
+            <a href="#" class="btn btn-secondary">Support Our Mission</a>
+        </div>
+    </section>
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome-section">
+        <div class="container">
+            <div class="welcome-grid">
+                <div class="welcome-text">
+                    <h2 class="section-title" style="text-align: left; font-size: 2rem;">A Message of Welcome</h2>
+                    <p>Dear Brothers and Sisters in Christ, Peace and goodness!</p>
+                    <blockquote>
+                        "Inspired by our Seraphic Father, Saint Francis, we strive to live out the Gospel with deep humility, joy, and a shared love for Christ and His Church."
+                    </blockquote>
+                    <p>Whether you are a lifelong parishioner of Barangay Mabuhay, a returnee to the faith, or a visitor seeking peace, know that you have a place at the Lord’s table here. Let us journey together to cultivate a prayerful, sacred, and supportive environment for all generations.</p>
+                    <p style="margin-top: 1rem; font-weight: bold;">— Rev. Fr. Joe, OSF<br><span style="font-weight: normal; font-size: 0.9rem; font-style: italic;">Parish Priest</span></p>
+                </div>
+                <div class="pillar-cards">
+                    <div class="pillar-card">
+                        <h3>Humble Service</h3>
+                        <p>Reaching out to the poor, the marginalized, and the vulnerable in our city, recognizing the face of Christ in everyone.</p>
+                    </div>
+                    <div class="pillar-card" style="margin-top: 1.5rem;">
+                        <h3>Care for Creation</h3>
+                        <p>Embracing the call of stewardship by keeping a deep reverence for God's creation and fostering sustainable community life.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LITURGICAL SCHEDULE PREVIEW -->
+    <section class="schedule-section">
+        <div class="container text-center">
+            <h2 class="section-title">Liturgical Schedule Preview</h2>
+            <p>Gathering together around the Word and the Holy Sacrifice of the Altar.</p>
+            
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Celebration / Sacrament</th>
+                            <th>Days Available</th>
+                            <th>Time / Details</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Lord's Day Holy Mass</strong></td>
+                            <td>Sundays</td>
+                            <td>6:00 AM (Cebuano) | 8:30 AM (English) | 5:00 PM (Youth Mass)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Daily Mass</strong></td>
+                            <td>Monday to Saturday</td>
+                            <td>6:00 AM</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sacrament of Reconciliation</strong></td>
+                            <td>Wednesdays & Fridays</td>
+                            <td>5:00 PM – 5:45 PM (Prior to Mass)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Holy Hour & Benediction</strong></td>
+                            <td>First Fridays</td>
+                            <td>5:00 PM</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p style="margin-top: 1.5rem; font-style: italic; font-size: 0.95rem;">For feast days, wedding settings, and seasonal variations, kindly view our full Parish Calendar.</p>
+        </div>
+    </section>
+
+    <!-- ANNOUNCEMENTS SECTION -->
+    <section class="announcements-section">
+        <div class="container">
+            <h2 class="section-title text-center">Parish Announcements</h2>
+            <div class="announcements-grid">
+                <div class="news-card">
+                    <span class="date">June 10, 2026</span>
+                    <h3>Upcoming Barangay GKK Fiestas</h3>
+                    <p>We celebrate with our local Basic Ecclesial Communities (GKK) as they prepare for their patronal celebrations this month...</p>
+                    <a href="#" style="font-size: 0.9rem; font-weight: bold; margin-top: 1rem; display: inline-block;">Read More →</a>
+                </div>
+                <div class="news-card">
+                    <span class="date">June 05, 2026</span>
+                    <h3>Catechetical Registration Open</h3>
+                    <p>Registration for First Holy Communion and Confirmation classes for the upcoming catechetical cycle is now open at the office...</p>
+                    <a href="#" style="font-size: 0.9rem; font-weight: bold; margin-top: 1rem; display: inline-block;">Read More →</a>
+                </div>
+                <div class="news-card">
+                    <span class="date">May 28, 2026</span>
+                    <h3>Parish Construction Update</h3>
+                    <p>Thanks to your relentless structural transparency, progress on the roof restoration project has hit its 75% completion milestone...</p>
+                    <a href="#" style="font-size: 0.9rem; font-weight: bold; margin-top: 1rem; display: inline-block;">Read More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION HUB -->
+    <section class="cta-hub container" style="border-radius: 4px; padding: 4rem 2rem;">
+        <h2>Parish Resource Hub</h2>
+        <p style="color: rgba(255,255,255,0.8); max-width: 600px; margin: 0.5rem auto 0 auto;">Access documentation, reach out for administrative coordination, or participate directly in building our local community landscape.</p>
+        <div class="cta-buttons">
+            <a href="#" class="btn">Read Announcements</a>
+            <a href="#" class="btn">Download Parish Forms</a>
+            <a href="#" class="btn">Contact the Office</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <h3>Saint Francis of Assisi Parish</h3>
+                <p style="color: rgba(253, 251, 247, 0.6); font-size: 0.9rem;">Barangay Mabuhay, General Santos City, 9500<br>Diocese of Marbel</p>
+                <p style="margin-top: 1rem; font-style: italic; color: var(--color-accent);">"Instruments of Your Peace."</p>
+            </div>
+            <div>
+                <h3>Office Hours</h3>
+                <ul style="color: rgba(253, 251, 247, 0.7); font-size: 0.9rem;">
+                    <li>Tuesday to Saturday: 8:00 AM – 12:00 PM</li>
+                    <li>1:30 PM – 5:00 PM</li>
+                    <li>Sunday: 7:00 AM – 12:00 PM</li>
+                    <li style="color: var(--color-accent); margin-top: 0.5rem;">Mondays: Office is Closed</li>
+                </ul>
+            </div>
+            <div>
+                <h3>Quick Resources</h3>
+                <ul>
+                    <li><a href="#">Sacramental Requirements</a></li>
+                    <li><a href="#">Mass Intentions Entry</a></li>
+                    <li><a href="#">GKK / BEC Registry</a></li>
+                    <li><a href="#">Diocesan Circulars</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Saint Francis of Assisi Parish, Barangay Mabuhay. All Rights Reserved. Built with reverence and simplicity.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE MENU SCRIPT -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+    </script>
+</body>
+</html>
